@@ -1,0 +1,4 @@
+grok-mermaid-python is inspired by grok-mermaid (Apache-2.0),
+Copyright 2023-2026 SpaceXAI and Copyright 2026 Alexey Zaytsev.
+
+This repository contains an independent Python implementation.
