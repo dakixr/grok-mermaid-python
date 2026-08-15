@@ -1,0 +1,522 @@
+[
+  {
+    "id": "blank",
+    "source": "",
+    "max_width": null,
+    "art": {
+      "plain": [
+        "╭ mermaid: diagram ──╮",
+        "╰────────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: diagram ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰────────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 22,
+      "warnings": []
+    }
+  },
+  {
+    "id": "blank-narrow",
+    "source": "",
+    "max_width": 1,
+    "art": {
+      "plain": [
+        "╭ mermaid: diagram ──╮",
+        "╰────────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: diagram ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰────────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 22,
+      "warnings": []
+    }
+  },
+  {
+    "id": "simple",
+    "source": "flowchart LR\nA --> B",
+    "max_width": null,
+    "art": {
+      "plain": [
+        "╭ mermaid: flowchart ──╮",
+        "│ flowchart LR         │",
+        "│ A --> B              │",
+        "╰──────────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: flowchart ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "flowchart LR",
+            "cls": "text"
+          },
+          {
+            "text": "         │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "A --> B",
+            "cls": "text"
+          },
+          {
+            "text": "              │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰──────────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 24,
+      "warnings": []
+    }
+  },
+  {
+    "id": "simple-16",
+    "source": "flowchart LR\nA --> B",
+    "max_width": 16,
+    "art": {
+      "plain": [
+        "╭ mermaid: flowchart ──╮",
+        "│ flowchart LR         │",
+        "│ A --> B              │",
+        "╰──────────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: flowchart ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "flowchart LR",
+            "cls": "text"
+          },
+          {
+            "text": "         │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "A --> B",
+            "cls": "text"
+          },
+          {
+            "text": "              │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰──────────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 24,
+      "warnings": []
+    }
+  },
+  {
+    "id": "title-floor",
+    "source": "someVeryLongDiagramKind x",
+    "max_width": 4,
+    "art": {
+      "plain": [
+        "╭ mermaid: someVeryLongDiagramKind ──╮",
+        "│ someVery                           │",
+        "│ LongDiag                           │",
+        "│ ramKind                            │",
+        "│ x                                  │",
+        "╰────────────────────────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: someVeryLongDiagramKind ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "someVery",
+            "cls": "text"
+          },
+          {
+            "text": "                           │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "LongDiag",
+            "cls": "text"
+          },
+          {
+            "text": "                           │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "ramKind ",
+            "cls": "text"
+          },
+          {
+            "text": "                           │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "x",
+            "cls": "text"
+          },
+          {
+            "text": "                                  │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰────────────────────────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 38,
+      "warnings": []
+    }
+  },
+  {
+    "id": "unicode",
+    "source": "graph TD\nA[日本語 👨‍👩‍👧] --> B",
+    "max_width": 18,
+    "art": {
+      "plain": [
+        "╭ mermaid: graph ──╮",
+        "│ graph TD         │",
+        "│ A[日本語 👨‍👩‍👧] -   │",
+        "│ -> B             │",
+        "╰──────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: graph ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "graph TD",
+            "cls": "text"
+          },
+          {
+            "text": "         │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "A[日本語 👨‍👩‍👧] -",
+            "cls": "text"
+          },
+          {
+            "text": "   │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "-> B",
+            "cls": "text"
+          },
+          {
+            "text": "             │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰──────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 20,
+      "warnings": []
+    }
+  },
+  {
+    "id": "controls",
+    "source": "\u0000graph TD\r\nA\t--> B\n",
+    "max_width": 12,
+    "art": {
+      "plain": [
+        "╭ mermaid: graph ──╮",
+        "│ graph TD         │",
+        "│ A\t--> B          │",
+        "╰──────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: graph ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "graph TD",
+            "cls": "text"
+          },
+          {
+            "text": "         │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "A\t--> B",
+            "cls": "text"
+          },
+          {
+            "text": "          │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰──────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 20,
+      "warnings": []
+    }
+  },
+  {
+    "id": "leading-lines",
+    "source": "\n\nstateDiagram-v2\n[*] --> A\n\n",
+    "max_width": 24,
+    "art": {
+      "plain": [
+        "╭ mermaid: stateDiagram-v2 ──╮",
+        "│ stateDiagram-v2            │",
+        "│ [*] --> A                  │",
+        "│                            │",
+        "╰────────────────────────────╯"
+      ],
+      "styled": [
+        [
+          {
+            "text": "╭",
+            "cls": "border"
+          },
+          {
+            "text": " mermaid: stateDiagram-v2 ",
+            "cls": "title"
+          },
+          {
+            "text": "──╮",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "stateDiagram-v2",
+            "cls": "text"
+          },
+          {
+            "text": "            │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "[*] --> A",
+            "cls": "text"
+          },
+          {
+            "text": "                  │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "│ ",
+            "cls": "border"
+          },
+          {
+            "text": "",
+            "cls": "text"
+          },
+          {
+            "text": "                           │",
+            "cls": "border"
+          }
+        ],
+        [
+          {
+            "text": "╰────────────────────────────╯",
+            "cls": "border"
+          }
+        ]
+      ],
+      "width": 30,
+      "warnings": []
+    }
+  }
+]

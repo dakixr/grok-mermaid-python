@@ -4,20 +4,27 @@ build-backend = "hatchling.build"
 
 [project]
 name = "grok-mermaid-python"
-version = "0.2.0"
+version = "0.3.0"
 description = "Render Mermaid diagrams as Unicode terminal art."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "dakixr" }]
-dependencies = ["wcwidth>=0.2.13"]
+dependencies = [
+    "mini-racer>=0.14.1",
+    "regex>=2024.11",
+    "wcwidth>=0.2.13",
+]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 4 - Beta",
   "License :: OSI Approved :: Apache Software License",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
   "Topic :: Terminals",
 ]
+
+[project.scripts]
+grok-mermaid = "grok_mermaid.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/dakixr/grok-mermaid-python"
@@ -32,6 +39,9 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/grok_mermaid"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/grok_mermaid", "tests", "tools", "LICENSE", "NOTICE", "README.md", "pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

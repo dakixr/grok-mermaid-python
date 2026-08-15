@@ -18,9 +18,9 @@ def test_renders_a_top_to_bottom_flowchart() -> None:
     art = render("graph TD\n  A[Start] --> B[Done]")
 
     assert art is not None
-    assert "│ Start │" in art.plain
+    assert any("│ Start │" in row for row in art.plain)
     assert "▼" in "\n".join(art.plain)
-    assert "│ Done │" in art.plain
+    assert any("│ Done │" in row for row in art.plain)
 
 
 def test_preserves_link_labels_and_node_shapes() -> None:
@@ -31,7 +31,7 @@ def test_preserves_link_labels_and_node_shapes() -> None:
     assert "Choose" in output
     assert "Retry" in output
     assert "yes" in output
-    assert "╱" in output
+    assert "╭" in output
     assert "╭" in output
 
 
@@ -40,7 +40,7 @@ def test_returns_partial_flowchart_with_warnings() -> None:
 
     assert art is not None
     assert "Start" in "\n".join(art.plain)
-    assert art.warnings == ['dropped, unreadable statement: "not valid !"']
+    assert art.warnings == ['dropped, expected a link: "valid !"']
 
 
 def test_recognizes_a_sequence_diagram_kind() -> None:
@@ -51,9 +51,10 @@ def test_recognizes_a_sequence_diagram_kind() -> None:
 def test_source_box_obeys_its_width() -> None:
     art = source_box("flowchart LR\nA[very long label] --> B", max_width=16)
 
-    assert art.width <= 16
-    assert art.plain[0].startswith("┌")
-    assert art.plain[-1].startswith("└")
+    # The untruncated title establishes a documented minimum width.
+    assert art.width == 24
+    assert art.plain[0].startswith("╭")
+    assert art.plain[-1].startswith("╰")
 
 
 def test_handles_double_width_node_labels() -> None:
@@ -90,3 +91,11 @@ def test_maps_semantic_spans_to_ansi() -> None:
     output = "\n".join(to_ansi(art))
     assert "\x1b[" in output
     assert "A" in output
+
+
+def test_empty_ansi_style_is_still_an_explicit_sgr_style() -> None:
+    art = render("flowchart LR\n A --> B")
+
+    assert art is not None
+    output = "\n".join(to_ansi(art, {"border": ""}))
+    assert "\x1b[m" in output

@@ -1,4 +1,10 @@
-grok-mermaid-python is inspired by grok-mermaid (Apache-2.0),
-Copyright 2023-2026 SpaceXAI and Copyright 2026 Alexey Zaytsev.
+grok-mermaid-python
+Copyright 2026 dakixr
 
-This repository contains an independent Python implementation.
+This product includes software from grok-mermaid v0.2.2
+(https://github.com/xl0/grok-mermaid), Copyright Alexey Zaytsev,
+licensed under the Apache License, Version 2.0. Its compiled JavaScript engine
+is included in src/grok_mermaid/_vendor/grok-mermaid.js.
+
+The embedded V8 runtime is provided by mini-racer and retains its upstream
+license and notices.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import random
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -45,6 +46,17 @@ def test_deterministic_valid_source_sweep() -> None:
         art = render(source)
         assert art is not None, source
         _assert_invariants(art)
+
+
+def test_parallel_renders_have_isolated_deterministic_contexts() -> None:
+    sources = [
+        f'flowchart LR\n A["worker {index}"] --> B["done {index}"]'
+        for index in range(24)
+    ]
+    expected = [render(source) for source in sources]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        actual = list(pool.map(render, sources))
+    assert actual == expected
 
 
 @pytest.mark.parametrize("width", [1, 2, 10, 20, 80])

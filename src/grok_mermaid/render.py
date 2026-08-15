@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import textwrap
-
 from .art import art_from_lines
+from .compat import compat_kind, compat_render
 from .layout import layout
 from .model import MermaidArt
 from .parser import parse_flowchart
@@ -28,6 +27,9 @@ _KINDS = {
 def diagram_kind(source: str) -> str | None:
     """Return the declared Mermaid kind without attempting to render it."""
 
+    original = compat_kind(source)
+    if original is not None:
+        return original
     first = next((line.strip() for line in source.splitlines() if line.strip()), "")
     if first == "---":
         lines = source.splitlines()
@@ -48,25 +50,29 @@ def render(source: str) -> MermaidArt | None:
     source, title = _frontmatter(source)
     kind = diagram_kind(source)
     art: MermaidArt | None
-    if kind == "flowchart":
-        graph = parse_flowchart(source)
-        art = layout(graph) if graph is not None else None
-    elif kind == "state":
-        from .state import render_state
+    if kind in {"flowchart", "state", "class", "er", "sequence"}:
+        # Preserve the complete v0.2.2 grammar, layout, warnings, and streaming
+        # salvage behavior byte-for-byte through the compatibility engine.
+        art = compat_render(source)
+        if art is None and kind == "flowchart":
+            graph = parse_flowchart(source)
+            art = layout(graph) if graph is not None else None
+        elif art is None and kind == "state":
+            from .state import render_state
 
-        art = render_state(source)
-    elif kind == "class":
-        from .class_diagram import render_class
+            art = render_state(source)
+        elif art is None and kind == "class":
+            from .class_diagram import render_class
 
-        art = render_class(source)
-    elif kind == "er":
-        from .er_diagram import render_er
+            art = render_class(source)
+        elif art is None and kind == "er":
+            from .er_diagram import render_er
 
-        art = render_er(source)
-    elif kind == "sequence":
-        from .sequence import render_sequence
+            art = render_er(source)
+        elif art is None and kind == "sequence":
+            from .sequence import render_sequence
 
-        art = render_sequence(source)
+            art = render_sequence(source)
     elif kind == "pie":
         from .extras import render_pie
 
@@ -107,27 +113,3 @@ def _frontmatter(source: str) -> tuple[str, str]:
         if line.strip().lower().startswith("title:"):
             title = line.split(":", 1)[1].strip().strip('"')
     return "\n".join(lines[closing + 1 :]), title
-
-
-def source_box(source: str, max_width: int | None = None) -> MermaidArt:
-    """Frame Mermaid source for a graceful width or syntax fallback."""
-
-    lines = source.strip("\n").splitlines() or [""]
-    available = None if max_width is None else max(1, max_width - 4)
-    wrapped = [part for line in lines for part in _wrap(line, available)]
-    content_width = max((cell_width(line) for line in wrapped), default=0)
-    border = "─" * (content_width + 2)
-    plain = [
-        f"┌{border}┐",
-        *[f"│ {line}{' ' * (content_width - cell_width(line))} │" for line in wrapped],
-        f"└{border}┘",
-    ]
-    return art_from_lines(plain)
-
-
-def _wrap(line: str, width: int | None) -> list[str]:
-    if width is None or cell_width(line) <= width:
-        return [line]
-    return textwrap.wrap(
-        line, width=width, replace_whitespace=False, drop_whitespace=False
-    ) or [""]

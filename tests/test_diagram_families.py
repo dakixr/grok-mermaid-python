@@ -27,7 +27,7 @@ from grok_mermaid.width import cell_width
         (
             "sequence",
             "sequenceDiagram\nAlice->>Bob: Hello Bob\nBob-->>Alice: Hi Alice",
-            ("Alice", "Bob", "Hello Bob", "Hi Alice", "▶", "◀"),
+            ("Alice", "Bob", "Hello Bob", "Hi Alice", "▶", "◄"),
         ),
         (
             "pie",
