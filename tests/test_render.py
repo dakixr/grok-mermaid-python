@@ -1,4 +1,4 @@
-from grok_mermaid import diagram_kind, render, source_box
+from grok_mermaid import diagram_kind, render, source_box, to_ansi
 from grok_mermaid.width import cell_width
 
 
@@ -43,8 +43,8 @@ def test_returns_partial_flowchart_with_warnings() -> None:
     assert art.warnings == ['dropped, unreadable statement: "not valid !"']
 
 
-def test_rejects_an_unsupported_diagram_kind() -> None:
-    assert render("sequenceDiagram\n  Alice->>Bob: Hello") is None
+def test_recognizes_a_sequence_diagram_kind() -> None:
+    assert render("sequenceDiagram\n  Alice->>Bob: Hello") is not None
     assert diagram_kind("sequenceDiagram\n  Alice->>Bob: Hello") == "sequence"
 
 
@@ -62,3 +62,31 @@ def test_handles_double_width_node_labels() -> None:
     assert art is not None
     assert art.width == max(cell_width(line) for line in art.plain)
     assert "日本語" in "\n".join(art.plain)
+
+
+def test_handles_emoji_grapheme_clusters_as_terminal_cells() -> None:
+    assert cell_width("👨‍👩‍👧") == 2
+    assert cell_width("👍🏽") == 2
+    art = render("flowchart LR\n  A[👨‍👩‍👧] --> B[👍🏽]")
+
+    assert art is not None
+    assert art.width == max(cell_width(line) for line in art.plain)
+    assert "👨‍👩‍👧" in "\n".join(art.plain)
+    assert "👍🏽" in "\n".join(art.plain)
+
+
+def test_exposes_semantic_styled_spans() -> None:
+    art = render("flowchart LR\n  A[Start] --> B[Done]")
+
+    assert art is not None
+    classes = {span.cls for row in art.styled for span in row}
+    assert {"border", "text", "edge", "none"} <= classes
+
+
+def test_maps_semantic_spans_to_ansi() -> None:
+    art = render("flowchart LR\n A --> B")
+
+    assert art is not None
+    output = "\n".join(to_ansi(art))
+    assert "\x1b[" in output
+    assert "A" in output

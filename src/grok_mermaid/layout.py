@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections import defaultdict
 from dataclasses import dataclass
 
-from .model import Edge, Graph, MermaidArt, Node, Span
-from .width import cell_width, pad_cells
+from .model import Edge, Graph, MermaidArt, Node
+from .width import cell_width, graphemes, pad_cells
 
 
 @dataclass(frozen=True, slots=True)
@@ -46,7 +46,7 @@ class Canvas:
         self.cells[y][x] = character
 
     def text(self, x: int, y: int, text: str) -> None:
-        for character in text:
+        for character in graphemes(text):
             if x >= self.width:
                 return
             self.put(x, y, character)
@@ -63,6 +63,8 @@ class Canvas:
             self.put(x, y, character)
 
     def art(self, warnings: list[str]) -> MermaidArt:
+        from .art import art_from_lines
+
         first_row = next(
             (
                 y
@@ -97,13 +99,7 @@ class Canvas:
             "".join(row[first_col : last_col + 1]).rstrip()
             for row in self.cells[first_row : last_row + 1]
         ]
-        width = max((cell_width(line) for line in plain), default=0)
-        return MermaidArt(
-            plain=plain,
-            styled=[[Span(line, "none")] for line in plain],
-            width=width,
-            warnings=list(warnings),
-        )
+        return art_from_lines(plain, warnings)
 
 
 def layout(graph: Graph) -> MermaidArt:
@@ -114,7 +110,8 @@ def layout(graph: Graph) -> MermaidArt:
     for node in graph.nodes.values():
         grouped[ranks[node.identifier]].append(node)
     horizontal = graph.direction in {"right", "left"}
-    boxes = _boxes(grouped, horizontal=horizontal, label_gap=_label_gap(graph.edges))
+    label_gap = _label_gap(graph.edges) if horizontal else 4
+    boxes = _boxes(grouped, horizontal=horizontal, label_gap=label_gap)
     boxes = _reflect(boxes, graph.direction)
     canvas_width = max((box.x + box.width for box in boxes.values()), default=0) + 4
     canvas_height = max((box.y + box.height for box in boxes.values()), default=0) + 4
@@ -181,8 +178,13 @@ def _boxes(
         positions[rank] = cursor
         cursor += rank_sizes[rank][0 if horizontal else 1] + label_gap
     boxes: dict[str, Box] = {}
+    max_cross = max(
+        (height if horizontal else width for width, height in rank_sizes.values()),
+        default=0,
+    )
     for rank, nodes in grouped.items():
-        cross_cursor = 3
+        rank_cross = rank_sizes[rank][1 if horizontal else 0]
+        cross_cursor = 3 + (max_cross - rank_cross) // 2
         for node in nodes:
             width, height = _node_size(node)
             x, y = (

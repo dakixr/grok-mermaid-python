@@ -4,12 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "grok-mermaid-python"
-version = "0.1.0"
-description = "Render Mermaid flowcharts as Unicode terminal art."
+version = "0.2.0"
+description = "Render Mermaid diagrams as Unicode terminal art."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "dakixr" }]
+dependencies = ["wcwidth>=0.2.13"]
 classifiers = [
   "Development Status :: 3 - Alpha",
   "License :: OSI Approved :: Apache Software License",
@@ -24,6 +25,7 @@ Repository = "https://github.com/dakixr/grok-mermaid-python"
 
 [dependency-groups]
 dev = [
+    "pyright>=1.1",
     "pytest>=8.0",
     "ruff>=0.9",
 ]

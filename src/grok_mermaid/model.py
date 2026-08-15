@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Literal
 
-SpanClass = Literal["border", "text", "edge", "edge_label", "title", "none"]
+SpanClass = Literal["border", "text", "edge", "edgeLabel", "title", "none"]
 Direction = Literal["down", "up", "right", "left"]
 Shape = Literal["rect", "round", "diamond"]
 LineKind = Literal["solid", "dotted", "thick"]
